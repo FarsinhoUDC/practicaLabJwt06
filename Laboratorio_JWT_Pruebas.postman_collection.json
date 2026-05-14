@@ -1,0 +1,496 @@
+{
+  "info": {
+    "name": "Laboratorio 13 - JWT Spring Boot",
+    "description": "18 pruebas de JWT según la guía del Laboratorio de Ingeniería del Software III - Universidad del Cauca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "tokenMod",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenAdmin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenUser",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Registrar cliente mod",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"danielp\",\n  \"email\": \"danielp@unicauca.edu.co\",\n  \"password\": \"1234567\",\n  \"role\": [\"mod\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signup",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signup"]
+        },
+        "description": "Registra un usuario con rol MODERADOR. Respuesta esperada: 200 OK con mensaje 'Usuario danielp creado exitosamente'"
+      }
+    },
+    {
+      "name": "2. Registrar cliente admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"juanperez\",\n  \"email\": \"juanp@unicauca.edu.co\",\n  \"password\": \"1234567\",\n  \"role\": [\"admin\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signup",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signup"]
+        },
+        "description": "Registra un usuario con rol ADMIN. Respuesta esperada: 200 OK con mensaje 'Usuario juanperez creado exitosamente'"
+      }
+    },
+    {
+      "name": "3. Registrar cliente user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"tatiana\",\n  \"email\": \"tatiana@unicauca.edu.co\",\n  \"password\": \"1234567\",\n  \"role\": [\"user\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signup",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signup"]
+        },
+        "description": "Registra un usuario con rol USER. Respuesta esperada: 200 OK con mensaje 'Usuario tatiana creado exitosamente'"
+      }
+    },
+    {
+      "name": "4. acceder a api publica",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/all",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "all"]
+        },
+        "description": "Accede a la API pública sin token. Respuesta esperada: 200 OK con 'Contenido publico'"
+      }
+    },
+    {
+      "name": "5. iniciar sesión rol mod",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.accessToken) {",
+              "    pm.collectionVariables.set('tokenMod', jsonData.accessToken);",
+              "    console.log('Token MOD guardado: ' + jsonData.accessToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"danielp\",\n  \"password\": \"1234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signin"]
+        },
+        "description": "Inicia sesión con el usuario moderador. Respuesta esperada: 200 OK con accessToken y roles: [ROLE_MODERATOR]. El token se guarda automáticamente en la variable tokenMod."
+      }
+    },
+    {
+      "name": "6. iniciar sesión rol admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.accessToken) {",
+              "    pm.collectionVariables.set('tokenAdmin', jsonData.accessToken);",
+              "    console.log('Token ADMIN guardado: ' + jsonData.accessToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"juanperez\",\n  \"password\": \"1234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signin"]
+        },
+        "description": "Inicia sesión con el usuario admin. Respuesta esperada: 200 OK con accessToken y roles: [ROLE_ADMIN]. El token se guarda automáticamente en la variable tokenAdmin."
+      }
+    },
+    {
+      "name": "7. iniciar sesión rol user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.accessToken) {",
+              "    pm.collectionVariables.set('tokenUser', jsonData.accessToken);",
+              "    console.log('Token USER guardado: ' + jsonData.accessToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"tatiana\",\n  \"password\": \"1234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signin"]
+        },
+        "description": "Inicia sesión con el usuario user. Respuesta esperada: 200 OK con accessToken y roles: [ROLE_USER]. El token se guarda automáticamente en la variable tokenUser."
+      }
+    },
+    {
+      "name": "8. acceder a api privada rol mod sin token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/mod",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "mod"]
+        },
+        "description": "Intenta acceder al API privada del moderador SIN token. Respuesta esperada: 401 Unauthorized - Full authentication is required to access this resource"
+      }
+    },
+    {
+      "name": "9. acceder a api privada rol mod con token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenMod}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/mod",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "mod"]
+        },
+        "description": "Accede al API privada del moderador CON el token del moderador. Respuesta esperada: 200 OK - 'Contenido privado. Datos retornados para el api de moderador.'"
+      }
+    },
+    {
+      "name": "10. acceder a api privada rol mod con token invalido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "tokenInvalidoXXXXXX",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/mod",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "mod"]
+        },
+        "description": "Intenta acceder al API privada del moderador con un token INVÁLIDO/MODIFICADO. Respuesta esperada: 401 Unauthorized - Full authentication is required to access this resource"
+      }
+    },
+    {
+      "name": "11. acceder a api privada rol admin sin token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/admin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "admin"]
+        },
+        "description": "Intenta acceder al API privada del administrador SIN token. Respuesta esperada: 401 Unauthorized - Full authentication is required to access this resource"
+      }
+    },
+    {
+      "name": "12. acceder a api privada rol admin con token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenAdmin}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/admin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "admin"]
+        },
+        "description": "Accede al API privada del administrador CON el token del administrador. Respuesta esperada: 200 OK - 'Contenido privado. Datos retornados para el api de administrador.'"
+      }
+    },
+    {
+      "name": "13. acceder a api privada rol user sin token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/user",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "user"]
+        },
+        "description": "Intenta acceder al API privada del usuario SIN token. Respuesta esperada: 401 Unauthorized - Full authentication is required to access this resource"
+      }
+    },
+    {
+      "name": "14. acceder a api privada rol user con token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenUser}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/user",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "user"]
+        },
+        "description": "Accede al API privada del usuario CON el token del usuario. Respuesta esperada: 200 OK - 'Contenido privado. Datos retornados para el api de usuarios.'"
+      }
+    },
+    {
+      "name": "15. acceder a api privada rol mod con token admin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenAdmin}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/mod",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "mod"]
+        },
+        "description": "Intenta acceder al API privada del MODERADOR con el token del ADMIN. Respuesta esperada: 401 Unauthorized - un admin NO tiene acceso al endpoint de moderador"
+      }
+    },
+    {
+      "name": "16. acceder a api privada rol admin con token mod",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenMod}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/admin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "admin"]
+        },
+        "description": "Intenta acceder al API privada del ADMIN con el token del MODERADOR. Respuesta esperada: 401 Unauthorized - un moderador NO tiene acceso al endpoint de administrador"
+      }
+    },
+    {
+      "name": "17. acceder con credenciales incorrectas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"danielp\",\n  \"password\": \"12345\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/auth/signin",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "signin"]
+        },
+        "description": "Intenta iniciar sesión con usuario y contraseña incorrectos. Respuesta esperada: 401 Unauthorized - 'Bad credentials'"
+      }
+    },
+    {
+      "name": "18. acceder a api privada rol mod con token expirado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tokenMod}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://{{baseUrl}}/api/test/mod",
+          "protocol": "http",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test", "mod"]
+        },
+        "description": "PASOS PREVIOS: Cambiar bezkoder.app.jwtExpirationMs=30000 en application.properties, reiniciar la app, insertar roles, hacer la prueba 5 para obtener token nuevo, acceder con ese token (prueba 9 debería dar 200 OK), esperar 30 segundos y luego ejecutar ESTA prueba. Respuesta esperada: 401 Unauthorized - token expirado"
+      }
+    }
+  ]
+}
